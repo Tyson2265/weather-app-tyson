@@ -1,0 +1,20 @@
+<div class="container">
+
+  <input
+    type="text"
+    placeholder="Enter city (e.g. Cape Town)"
+    [(ngModel)]="city"
+  />
+  <button (click)="search()">Search</button>
+
+  <p *ngIf="loading">Loading...</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+    <div *ngIf="weather" class="card">
+    <h3>{{ weather.location }}</h3>
+    <p>🌡️ Temperature: {{ weather.temperature }} °C</p>
+    <p>🌬️ Wind Speed: {{ weather.windSpeed }} km/h</p>
+    <p>☁️ Condition: {{ getWeatherDescription(weather.weatherCode) }}</p>
+    <p>🕒 Last Updated: {{ weather.time }}</p>
+  </div>
+</div>
